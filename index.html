@@ -3,24 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<meta name="description" content="Meet OmniAgent AI, a local-first personal AI assistant with interactive chat and voice features.">
 <title>OmniAgent AI | Personal AI Assistant</title>
 <style>
-body{margin:0;background:#080d1b;color:#edf2ff;font:16px/1.7 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
-main{max-width:900px;margin:auto;padding:60px 24px}
-h1{font-size:clamp(42px,8vw,76px);line-height:1.1}
-h1 span{color:#a5b4fc}
-p{color:#b7c3da}
-section,article{background:#111a30;border:1px solid #2b3654;border-radius:16px;padding:24px;margin:22px 0}
-a{color:#a5b4fc} .tag{color:#a5b4fc;letter-spacing:2px}
+:root{color-scheme:dark;--bg:#080d1b;--panel:#111a30;--line:#293654;--text:#edf2ff;--muted:#aebbd4;--accent:#a5b4fc;--green:#86efac}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#17234a 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(960px,100% - 32px);margin:auto;padding:45px 0}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.5px}.logo span,h1 span{color:var(--accent)}
+a{color:var(--accent)}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 12px;font-size:13px;color:var(--muted)}
+.hero{padding:65px 0 35px}.eyebrow{color:var(--accent);letter-spacing:2px;font-size:12px;font-weight:700}
+h1{font-size:clamp(40px,8vw,72px);line-height:1.08;letter-spacing:-2px;margin:12px 0 18px}
+p{color:var(--muted)}.hero p{max-width:650px;font-size:18px}
+.panel{background:rgba(17,26,48,.92);border:1px solid var(--line);border-radius:20px;padding:24px;margin:22px 0;box-shadow:0 18px 55px #0002}
+.panel h2{margin:0 0 8px;font-size:23px}.sub{font-size:14px}
+.chat{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+.messages{height:320px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:15px;background:#090f20;border:1px solid var(--line);border-radius:14px}
+.msg{max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere;padding:11px 14px;border-radius:14px}
+.bot{align-self:flex-start;background:#192541}.user{align-self:flex-end;background:#343d70}
+form{display:flex;gap:10px}
+input{flex:1;min-width:0;background:#090f20;color:var(--text);border:1px solid #344261;border-radius:12px;padding:14px;font:inherit}
+button{background:var(--accent);color:#10162c;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:750;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+.smallbtn{font-size:13px;padding:7px 11px;background:#202c49;color:var(--text);border:1px solid var(--line)}
+.status{font-size:13px;color:var(--muted);min-height:22px}.dot{color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.feature{padding:17px;border:1px solid var(--line);border-radius:14px;background:#0c1428}
+.feature h3{margin:0 0 5px}.feature p{font-size:14px;margin:0}
+footer{padding:20px 0 5px;color:var(--muted);font-size:13px}
+@media(max-width:520px){main{width:calc(100% - 22px);padding-top:25px}.hero{padding-top:45px}.panel{padding:16px}.messages{height:300px}form{gap:7px}button{padding:11px 13px}}
 </style>
 </head>
-<body><main>
-<p class="tag">PERSONAL AI · LOCAL-FIRST</p>
-<h1>Meet <span>OmniAgent AI</span></h1>
-<p>A personal AI assistant project combining AI chat, voice interaction and computer-system information in one interface.</p>
-<section><h2>Project Overview</h2><p>OmniAgent AI is built as a local-first assistant, using a locally running language model and a browser-based dashboard.</p></section>
-<section><h2>Features</h2><article><h3>AI Chat</h3><p>Chat with a locally running language model.</p></article><article><h3>Voice Assistant</h3><p>Voice input and spoken responses.</p></article><article><h3>System Information</h3><p>Access selected computer-system information through assistant commands.</p></article><article><h3>Task Automation</h3><p>A foundation for helpful tasks with approval for sensitive actions.</p></article></section>
-<section><h2>Technology Stack</h2><p>Python · FastAPI · Ollama · HTML · CSS · JavaScript · SQLite</p><p><a href="https://github.com/PratyusKumar-bit/Omni-agent-ai">View GitHub Repository →</a></p></section>
-<section><h2>Demo Status</h2><p>This is a project showcase, not a live AI service. A public interactive demo requires a separately deployed backend and model service.</p></section>
-<footer><p>OmniAgent AI · Personal AI Assistant Project · 2026</p></footer>
-</main></body></html>
+<body>
+<main>
+<nav>
+  <div class="logo">✦ OmniAgent <span>AI</span></div>
+  <div class="pill">PERSONAL AI · INTERACTIVE DEMO</div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">YOUR PERSONAL AI ASSISTANT</div>
+  <h1>Meet <span>OmniAgent AI.</span></h1>
+  <p>An AI assistant project exploring local-first AI, conversational interfaces, voice interaction and safer computer automation.</p>
+  <a href="https://github.com/PratyusKumar-bit/Omni-agent-ai" target="_blank" rel="noopener">Explore the source code →</a>
+</header>
+
+<section class="panel" id="live-chat">
+  <h2>Chat with OmniAgent</h2>
+  <p class="sub">Send a message to the connected AI model. Keep questions general and do not share personal or confidential information.</p>
+  <div class="chat">
+    <div class="messages" id="messages" aria-live="polite">
+      <div class="msg bot">Hello! I'm OmniAgent AI. Ask me a question to get started.</div>
+    </div>
+    <form id="chat-form">
+      <input id="message-input" maxlength="1000" placeholder="Ask OmniAgent something..." autocomplete="off" aria-label="Your message" required>
+      <button id="send-btn" type="submit">Send ↗</button>
+    </form>
+    <div class="status" id="status" role="status">Checking connection…</div>
+    <div><button class="smallbtn" id="clear-btn" type="button">Clear conversation</button></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Project highlights</h2>
+  <div class="grid">
+    <article class="feature"><h3>AI Chat</h3><p>Conversational AI powered by a locally running language model.</p></article>
+    <article class="feature"><h3>Voice Interaction</h3><p>A project interface with voice input and spoken responses.</p></article>
+    <article class="feature"><h3>System Information</h3><p>The private local assistant supports selected system-information commands.</p></article>
+    <article class="feature"><h3>Safer Automation</h3><p>An evolving assistant project designed around controlled actions and approvals.</p></article>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Built with</h2>
+  <p>Python · FastAPI · Ollama · HTML · CSS · JavaScript · SQLite</p>
+  <p><a href="https://github.com/PratyusKumar-bit/Omni-agent-ai" target="_blank" rel="noopener">View OmniAgent AI on GitHub →</a></p>
+</section>
+
+<footer>OmniAgent AI · Personal AI Assistant Project · 2026</footer>
+</main>
+
+<script>
+(() => {
+  const API = "https://respondent-cameron-portland-fighter.trycloudflare.com";
+  const form = document.getElementById("chat-form");
+  const input = document.getElementById("message-input");
+  const send = document.getElementById("send-btn");
+  const messages = document.getElementById("messages");
+  const status = document.getElementById("status");
+
+  function addMessage(text, who) {
+    const node = document.createElement("div");
+    node.className = "msg " + who;
+    node.textContent = text;
+    messages.appendChild(node);
+    messages.scrollTop = messages.scrollHeight;
+    return node;
+  }
+
+  async function checkHealth() {
+    try {
+      const response = await fetch(API + "/api/health");
+      if (!response.ok) throw new Error("API unavailable");
+      status.innerHTML = '<span class="dot">●</span> API reachable · AI availability is checked when you send a message';
+    } catch {
+      status.textContent = "API is currently unreachable. The demo may be offline.";
+    }
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = input.value.trim();
+    if (!message || send.disabled) return;
+
+    addMessage(message, "user");
+    input.value = "";
+    send.disabled = true;
+    status.textContent = "OmniAgent is thinking…";
+    const pending = addMessage("Thinking…", "bot");
+
+    try {
+      const response = await fetch(API + "/api/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message})
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || "Request failed. Please try again.");
+      pending.textContent = data.reply || "No response was returned.";
+      status.textContent = "Reply received.";
+    } catch (error) {
+      pending.textContent = "Sorry, I couldn't reach the AI service. The demo may be offline or temporarily rate-limited. Please try again later.";
+      status.textContent = error.message;
+    } finally {
+      send.disabled = false;
+      input.focus();
+      messages.scrollTop = messages.scrollHeight;
+    }
+  });
+
+  document.getElementById("clear-btn").addEventListener("click", () => {
+    messages.replaceChildren();
+    addMessage("Conversation cleared. What would you like to ask?", "bot");
+    status.textContent = "Ready.";
+  });
+
+  checkHealth();
+})();
+</script>
+</body>
+</html>
